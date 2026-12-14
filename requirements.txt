@@ -1,4 +1,2 @@
-asgiref==3.13.0
-Django==5.2.20
-pillow==13.0.0
-sqlparse==0.6.1
+Django>=6.0,<7.0
+Pillow>=13.0,<14.0
