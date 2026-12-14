@@ -4,13 +4,13 @@ from django.views import View
 from .models import Book
 
 class Another(View):
-    books = Book.objects.all()
-    output = ''
-    for book in books:
-        output += f"We have {book.title} books with ID {book.id}<br>"
-
     def get(self, request):
-        return HttpResponse(self.output)
+        from django.utils.html import format_html_join
+
+        return HttpResponse(format_html_join(
+            "", "We have {} books with ID {}<br>",
+            Book.objects.values_list("title", "id"),
+        ))
 
 def first(request):
     return HttpResponse('First Message from Views')
