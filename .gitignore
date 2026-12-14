@@ -1,1 +1,9 @@
 /.idea/
+
+.env
+venv/
+.venv/
+.idea/
+*.sqlite3
+__pycache__/
+staticfiles/
